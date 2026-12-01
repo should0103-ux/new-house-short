@@ -83,15 +83,7 @@ jobs:
         run: |
           mkdir -p frames
           find allframes -name 'k_*.png' -exec cp {} frames/ \;
-          actual=$(find frames -name 'k_*.png' | wc -l)
-          echo "frames received: $actual / $NFRAMES"
-          missing=$(python3 -c "
-import os
-n=$NFRAMES
-miss=[i for i in range(1,n+1) if not os.path.exists(f'frames/k_{i:04d}.png')]
-print(len(miss)); print(miss[:12])
-")
-          echo "missing: $missing"
+          python3 verify_frames.py frames "$NFRAMES"
       - name: Pack
         run: tar cf frames.tar frames && ls -lh frames.tar
       - uses: actions/upload-artifact@v4
